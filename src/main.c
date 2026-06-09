@@ -26,12 +26,26 @@ int main(int argc,char *argv[])
             instructions[i],
             &d);
 
-        printf(
-            "0x%08X %08X %s\n",
-            (unsigned)(i*4),
-            instructions[i],
-            d.valid ? d.mnemonic : "UNKNOWN"
-        );
+        if(d.valid)
+{
+    printf(
+        "0x%08X %08X %-5s x%d, x%d, x%d\n",
+        (unsigned)(i * 4),
+        instructions[i],
+        d.mnemonic,
+        d.rd,
+        d.rs1,
+        d.rs2
+    );
+}
+else
+{
+    printf(
+        "0x%08X %08X UNKNOWN\n",
+        (unsigned)(i * 4),
+        instructions[i]
+    );
+}
     }
 
     return 0;
