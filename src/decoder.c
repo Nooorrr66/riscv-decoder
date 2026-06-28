@@ -61,7 +61,7 @@ void decode_instruction(
     /* =========================
        R-TYPE (opcode 0x33)
        ========================= */
-    if (decoded->opcode == 0x33)
+    if (decoded->opcode == OPCODE_OP)
     {
         if (decoded->funct3 == 0)
         {
@@ -131,7 +131,7 @@ void decode_instruction(
     /* =========================
        I-TYPE ARITHMETIC (0x13)
        ========================= */
-    else if (decoded->opcode == 0x13)
+    else if (decoded->opcode == OPCODE_OPIMM)
     {
         if (decoded->funct3 == 0)
         {
@@ -193,7 +193,7 @@ void decode_instruction(
     /* =========================
        I-TYPE LOAD (0x03)
        ========================= */
-    else if (decoded->opcode == 0x03)
+    else if (decoded->opcode == OPCODE_LOAD)
 {
     if (decoded->funct3 == 0)
     {
@@ -228,7 +228,7 @@ void decode_instruction(
 /* =========================
    S-TYPE STORES (0x23)
    ========================= */
-else if (decoded->opcode == 0x23)
+else if (decoded->opcode == OPCODE_STORE)
 {
     decoded->imm = s_imm;
 
@@ -253,7 +253,7 @@ else if (decoded->opcode == 0x23)
 /* =========================
        B-TYPE (0x63)
    ========================= */
-else if (decoded->opcode == 0x63)
+else if (decoded->opcode == OPCODE_BRANCH)
 {
     decoded->imm = b_imm;
 
@@ -294,14 +294,14 @@ else if (decoded->opcode == 0x63)
    U-TYPE (LUI, AUIPC)
    ========================= */
 
-else if (decoded->opcode == 0x37)
+else if (decoded->opcode == OPCODE_LUI)
 {
     decoded->imm = u_imm;
     strcpy(decoded->mnemonic, "lui");
     decoded->valid = 1;
 }
 
-else if (decoded->opcode == 0x17)
+else if (decoded->opcode == OPCODE_AUIPC)
 {
     decoded->imm = u_imm;
     strcpy(decoded->mnemonic, "auipc");
@@ -310,7 +310,7 @@ else if (decoded->opcode == 0x17)
 /* =========================
    J-TYPE (JAL)
    ========================= */
-else if (decoded->opcode == 0x6F)
+else if (decoded->opcode == OPCODE_JAL)
 {
     decoded->imm = j_imm;
 
@@ -320,7 +320,7 @@ else if (decoded->opcode == 0x6F)
 /* =========================
    I-TYPE JUMP (JALR)
    ========================= */
-else if (decoded->opcode == 0x67)
+else if (decoded->opcode == OPCODE_JALR)
 {
     if (decoded->funct3 == 0)
     {
