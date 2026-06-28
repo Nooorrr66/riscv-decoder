@@ -95,6 +95,42 @@ int main(int argc, char *argv[])
                     d.imm
                 );
                 break;
+            /* u type */
+            case 0x37:    /* LUI */
+            case 0x17:    /* AUIPC */
+                printf(
+                    "0x%08X %08X %-5s x%d, 0x%08X\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+        	    d.rd,
+        	    (unsigned)d.imm
+    	        );
+                break;
+
+            /* j type */
+            case 0x6F:
+                printf(
+                    "0x%08X %08X %-5s x%d, %d\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+                    d.rd,
+                    d.imm
+                );
+                break;
+          /* i type jump */ 
+           case 0x67:
+            printf(
+                    "0x%08X %08X %-5s x%d, %d(x%d)\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+                    d.rd,
+                    d.imm,
+                    d.rs1
+                );
+                break;
             /* Future instruction types */
             default:
                 printf(

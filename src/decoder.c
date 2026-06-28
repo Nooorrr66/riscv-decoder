@@ -47,6 +47,15 @@ void decode_instruction(
 
     /* U-type immediate */
     uint32_t u_imm = instruction & 0xFFFFF000;
+    /* J-type immediate */
+    uint32_t j_imm =
+        (EXTRACT_BITS(instruction, 31, 1) << 20) |
+        (EXTRACT_BITS(instruction, 12, 8) << 12) |
+        (EXTRACT_BITS(instruction, 20, 1) << 11) |
+        (EXTRACT_BITS(instruction, 21, 10) << 1);
+
+    j_imm = sign_extend(j_imm, 21);
+
 
 
     /* =========================
@@ -297,5 +306,26 @@ else if (decoded->opcode == 0x17)
     decoded->imm = u_imm;
     strcpy(decoded->mnemonic, "auipc");
     decoded->valid = 1;
+}
+/* =========================
+   J-TYPE (JAL)
+   ========================= */
+else if (decoded->opcode == 0x6F)
+{
+    decoded->imm = j_imm;
+
+    strcpy(decoded->mnemonic, "jal");
+    decoded->valid = 1;
+}
+/* =========================
+   I-TYPE JUMP (JALR)
+   ========================= */
+else if (decoded->opcode == 0x67)
+{
+    if (decoded->funct3 == 0)
+    {
+        strcpy(decoded->mnemonic, "jalr");
+        decoded->valid = 1;
+    }
 }
 }
