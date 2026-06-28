@@ -71,7 +71,18 @@ int main(int argc, char *argv[])
                     d.rs1
                 );
                 break;
-
+            /* S-type load */
+            case 0x23:
+                printf(
+                    "0x%08X %08X %-5s x%d, %d(x%d)\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+                    d.rs2,
+                    d.imm,
+                    d.rs1
+                );
+                break;
             /* Future instruction types */
             default:
                 printf(

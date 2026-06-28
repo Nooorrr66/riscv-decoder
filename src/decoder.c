@@ -22,11 +22,18 @@ void decode_instruction(
     decoded->rs2    = EXTRACT_BITS(instruction, 20, 5);
     decoded->funct7 = EXTRACT_BITS(instruction, 25, 7);
 
-    decoded->imm =
-        sign_extend(
-            EXTRACT_BITS(instruction, 20, 12),
-            12
-        );
+    /* I-type immediate */
+    decoded->imm = sign_extend(
+        EXTRACT_BITS(instruction, 20, 12),
+        12
+    );
+
+    /* S-type immediate */
+    uint32_t s_imm =
+        (EXTRACT_BITS(instruction, 25, 7) << 5) |
+        EXTRACT_BITS(instruction, 7, 5);
+
+    s_imm = sign_extend(s_imm, 12);
 
     decoded->valid = 0;
 
@@ -161,6 +168,10 @@ void decode_instruction(
             }
         }
     }
+
+    /* =========================
+       I-TYPE LOAD (0x03)
+       ========================= */
     else if (decoded->opcode == 0x03)
 {
     if (decoded->funct3 == 0)
@@ -191,6 +202,31 @@ void decode_instruction(
     {
         strcpy(decoded->mnemonic, "lhu");
         decoded->valid = 1;
+    }
+}
+/* =========================
+   S-TYPE STORES (0x23)
+   ========================= */
+else if (decoded->opcode == 0x23)
+{
+    decoded->imm = s_imm;
+
+    switch (decoded->funct3)
+    {
+        case 0:
+            strcpy(decoded->mnemonic, "sb");
+            decoded->valid = 1;
+            break;
+
+        case 1:
+            strcpy(decoded->mnemonic, "sh");
+            decoded->valid = 1;
+            break;
+
+        case 2:
+            strcpy(decoded->mnemonic, "sw");
+            decoded->valid = 1;
+            break;
     }
 }
 }
