@@ -36,6 +36,14 @@ void decode_instruction(
     s_imm = sign_extend(s_imm, 12);
 
     decoded->valid = 0;
+    /* b-type */
+    uint32_t b_imm =
+        (EXTRACT_BITS(instruction, 31, 1) << 12) |
+        (EXTRACT_BITS(instruction, 7, 1) << 11) |
+        (EXTRACT_BITS(instruction, 25, 6) << 5) |
+        (EXTRACT_BITS(instruction, 8, 4) << 1);
+
+    b_imm = sign_extend(b_imm, 13);
 
     /* =========================
        R-TYPE (opcode 0x33)
@@ -225,6 +233,46 @@ else if (decoded->opcode == 0x23)
 
         case 2:
             strcpy(decoded->mnemonic, "sw");
+            decoded->valid = 1;
+            break;
+    }
+}
+/* =========================
+       B-TYPE (0x63)
+   ========================= */
+else if (decoded->opcode == 0x63)
+{
+    decoded->imm = b_imm;
+
+    switch (decoded->funct3)
+    {
+        case 0:
+            strcpy(decoded->mnemonic, "beq");
+            decoded->valid = 1;
+            break;
+
+        case 1:
+            strcpy(decoded->mnemonic, "bne");
+            decoded->valid = 1;
+            break;
+
+        case 4:
+            strcpy(decoded->mnemonic, "blt");
+            decoded->valid = 1;
+            break;
+
+        case 5:
+            strcpy(decoded->mnemonic, "bge");
+            decoded->valid = 1;
+            break;
+
+        case 6:
+            strcpy(decoded->mnemonic, "bltu");
+            decoded->valid = 1;
+            break;
+
+        case 7:
+            strcpy(decoded->mnemonic, "bgeu");
             decoded->valid = 1;
             break;
     }

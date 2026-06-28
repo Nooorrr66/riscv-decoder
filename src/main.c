@@ -83,6 +83,18 @@ int main(int argc, char *argv[])
                     d.rs1
                 );
                 break;
+	    /* B-type */
+	    case 0x63:
+                printf(
+                    "0x%08X %08X %-5s x%d, x%d, %d\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+                    d.rs1,
+                    d.rs2,
+                    d.imm
+                );
+                break;
             /* Future instruction types */
             default:
                 printf(
