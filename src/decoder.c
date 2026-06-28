@@ -45,6 +45,10 @@ void decode_instruction(
 
     b_imm = sign_extend(b_imm, 13);
 
+    /* U-type immediate */
+    uint32_t u_imm = instruction & 0xFFFFF000;
+
+
     /* =========================
        R-TYPE (opcode 0x33)
        ========================= */
@@ -276,5 +280,22 @@ else if (decoded->opcode == 0x63)
             decoded->valid = 1;
             break;
     }
+}
+/* =========================
+   U-TYPE (LUI, AUIPC)
+   ========================= */
+
+else if (decoded->opcode == 0x37)
+{
+    decoded->imm = u_imm;
+    strcpy(decoded->mnemonic, "lui");
+    decoded->valid = 1;
+}
+
+else if (decoded->opcode == 0x17)
+{
+    decoded->imm = u_imm;
+    strcpy(decoded->mnemonic, "auipc");
+    decoded->valid = 1;
 }
 }
