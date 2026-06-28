@@ -161,4 +161,36 @@ void decode_instruction(
             }
         }
     }
+    else if (decoded->opcode == 0x03)
+{
+    if (decoded->funct3 == 0)
+    {
+ 	       strcpy(decoded->mnemonic, "lb");
+        decoded->valid = 1;
+    }
+
+    else if (decoded->funct3 == 1)
+    {
+        strcpy(decoded->mnemonic, "lh");
+        decoded->valid = 1;
+    }
+
+    else if (decoded->funct3 == 2)
+    {
+        strcpy(decoded->mnemonic, "lw");
+        decoded->valid = 1;
+    }
+
+    else if (decoded->funct3 == 4)
+    {
+        strcpy(decoded->mnemonic, "lbu");
+        decoded->valid = 1;
+    }
+
+    else if (decoded->funct3 == 5)
+    {
+        strcpy(decoded->mnemonic, "lhu");
+        decoded->valid = 1;
+    }
+}
 }

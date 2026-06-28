@@ -19,16 +19,22 @@ int main(int argc, char *argv[])
     {
         DecodedInstruction d;
 
-        decode_instruction(
-            instructions[i],
-            &d
-        );
+        decode_instruction(instructions[i], &d);
 
-        if (d.valid)
+        if (!d.valid)
+        {
+            printf(
+                "0x%08X %08X UNKNOWN\n",
+                (unsigned)(i * 4),
+                instructions[i]
+            );
+            continue;
+        }
+
+        switch (d.opcode)
         {
             /* R-Type */
-            if (d.opcode == 0x33)
-            {
+            case 0x33:
                 printf(
                     "0x%08X %08X %-5s x%d, x%d, x%d\n",
                     (unsigned)(i * 4),
@@ -38,11 +44,10 @@ int main(int argc, char *argv[])
                     d.rs1,
                     d.rs2
                 );
-            }
+                break;
 
             /* I-Type Arithmetic */
-            else if (d.opcode == 0x13)
-            {
+            case 0x13:
                 printf(
                     "0x%08X %08X %-5s x%d, x%d, %d\n",
                     (unsigned)(i * 4),
@@ -52,25 +57,30 @@ int main(int argc, char *argv[])
                     d.rs1,
                     d.imm
                 );
-            }
+                break;
 
-            else
-            {
+            /* I-Type Loads */
+            case 0x03:
+                printf(
+                    "0x%08X %08X %-5s x%d, %d(x%d)\n",
+                    (unsigned)(i * 4),
+                    instructions[i],
+                    d.mnemonic,
+                    d.rd,
+                    d.imm,
+                    d.rs1
+                );
+                break;
+
+            /* Future instruction types */
+            default:
                 printf(
                     "0x%08X %08X %s\n",
                     (unsigned)(i * 4),
                     instructions[i],
                     d.mnemonic
                 );
-            }
-        }
-        else
-        {
-            printf(
-                "0x%08X %08X UNKNOWN\n",
-                (unsigned)(i * 4),
-                instructions[i]
-            );
+                break;
         }
     }
 
